@@ -41,6 +41,7 @@ export default function Navbar() {
     <header className={styles.header}>
       <nav className={styles.nav} aria-label="Main">
         <Link to="/" className={styles.brand} onClick={closeMenu}>
+          <img src="/favicon.svg" alt="" className={styles.logo} />
           Event Planning Portal
         </Link>
 
