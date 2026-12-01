@@ -28,7 +28,7 @@ export default function TaskForm({ users, onAdd }) {
   return (
     <form className={styles.form} onSubmit={handleSubmit} noValidate>
       <div className="field">
-        <label htmlFor="task-title">Task</label>
+        <label htmlFor="task-title">Task<span className="required" aria-hidden="true">*</span></label>
         <input
           id="task-title"
           className="input"
@@ -39,6 +39,8 @@ export default function TaskForm({ users, onAdd }) {
           }}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? 'task-title-error' : undefined}
+          aria-required="true"
+          placeholder="e.g. Book the room"
         />
         {error && <p id="task-title-error" className="field-error">{error}</p>}
       </div>

@@ -50,13 +50,15 @@ export default function RsvpButtons({ eventId }) {
   <div className={styles.wrapper}>
     {!currentUser && (
       <div className="field">
-        <label htmlFor="guest-name">Your name</label>
+        <label htmlFor="guest-name">Your name<span className="required" aria-hidden="true">*</span></label>
         <input
           id="guest-name"
           className="input"
           value={guestName}
           onChange={handleNameChange}
           aria-invalid={Boolean(nameError)}
+          aria-required="true"
+          placeholder="e.g. Sokha Chan"
         /> {nameError && <p className="field-error">{nameError}</p>}
       </div>
       )}

@@ -7,7 +7,7 @@ const EMPTY_VALUES = {
   title: '',
   description: '',
   location: '',
-  category: 'Social',
+  category: '',
   date: '',
   startTime: '',
   endTime: '',
@@ -76,7 +76,7 @@ export default function EventForm({
 
       <form className={`card ${styles.form}`} onSubmit={handleSubmit} noValidate>
         <div className="field">
-          <label htmlFor="title">Title</label>
+          <label htmlFor="title">Title<span className="required" aria-hidden="true">*</span></label>
           <input
             id="title"
             name="title"
@@ -85,6 +85,8 @@ export default function EventForm({
             onChange={handleChange}
             aria-invalid={Boolean(errors.title)}
             aria-describedby={errors.title ? 'title-error' : undefined}
+            aria-required="true"
+            placeholder="e.g. Study group: Frontend final"
           />
           {errors.title && (
             <p id="title-error" className="field-error">{errors.title}</p>
@@ -92,7 +94,7 @@ export default function EventForm({
         </div>
 
         <div className="field">
-          <label htmlFor="location">Location</label>
+          <label htmlFor="location">Location<span className="required" aria-hidden="true">*</span></label>
           <input
             id="location"
             name="location"
@@ -101,6 +103,8 @@ export default function EventForm({
             onChange={handleChange}
             aria-invalid={Boolean(errors.location)}
             aria-describedby={errors.location ? 'location-error' : undefined}
+            aria-required="true"
+            placeholder="e.g. AUPP Library, Room 3"
           />
           {errors.location && (
             <p id="location-error" className="field-error">{errors.location}</p>
@@ -108,25 +112,29 @@ export default function EventForm({
         </div>
 
         <div className="field">
-          <label htmlFor="category">Category</label>
+          <label htmlFor="category">Category<span className="required" aria-hidden="true">*</span></label>
           <select
             id="category"
             name="category"
             className="input"
             value={values.category}
             onChange={handleChange}
+            required
             aria-invalid={Boolean(errors.category)}
+            aria-describedby={errors.category ? 'category-error' : undefined}
+            aria-required="true"
           >
+            <option value="" disabled>Select a category</option>
             {CATEGORIES.map((c) => (
               <option key={c} value={c}>{c}</option>
             ))}
           </select>
-          {errors.category && <p className="field-error">{errors.category}</p>}
+          {errors.category && <p id="category-error" className="field-error">{errors.category}</p>}
         </div>
 
         <div className={styles.row}>
           <div className="field">
-            <label htmlFor="date">Date</label>
+            <label htmlFor="date">Date<span className="required" aria-hidden="true">*</span></label>
             <input
               id="date"
               name="date"
@@ -136,6 +144,7 @@ export default function EventForm({
               onChange={handleChange}
               aria-invalid={Boolean(errors.date)}
               aria-describedby={errors.date ? 'date-error' : undefined}
+              aria-required="true"
             />
             {errors.date && (
               <p id="date-error" className="field-error">{errors.date}</p>
@@ -143,7 +152,7 @@ export default function EventForm({
           </div>
 
           <div className="field">
-            <label htmlFor="startTime">Start time</label>
+            <label htmlFor="startTime">Start time<span className="required" aria-hidden="true">*</span></label>
             <input
               id="startTime"
               name="startTime"
@@ -153,6 +162,7 @@ export default function EventForm({
               onChange={handleChange}
               aria-invalid={Boolean(errors.startTime)}
               aria-describedby={errors.startTime ? 'startTime-error' : undefined}
+              aria-required="true"
             />
             {errors.startTime && (
               <p id="startTime-error" className="field-error">{errors.startTime}</p>
@@ -160,7 +170,7 @@ export default function EventForm({
           </div>
 
           <div className="field">
-            <label htmlFor="endTime">End time</label>
+            <label htmlFor="endTime">End time<span className="required" aria-hidden="true">*</span></label>
             <input
               id="endTime"
               name="endTime"
@@ -170,6 +180,7 @@ export default function EventForm({
               onChange={handleChange}
               aria-invalid={Boolean(errors.endTime)}
               aria-describedby={errors.endTime ? 'endTime-error' : undefined}
+              aria-required="true"
             />
             {errors.endTime && (
               <p id="endTime-error" className="field-error">{errors.endTime}</p>
@@ -188,6 +199,7 @@ export default function EventForm({
             onChange={handleChange}
             aria-invalid={Boolean(errors.description)}
             aria-describedby={errors.description ? 'description-error' : undefined}
+            placeholder='e.g. What to bring and who to contact'
           />
           <p className={`text-muted ${styles.counter}`}>
             {values.description.length}/500

@@ -46,7 +46,7 @@ export default function ProfilePage() {
         <h2>Your details</h2>
         <form onSubmit={handleSubmit} noValidate>
           <div className="field">
-            <label htmlFor="profile-name">Name</label>
+            <label htmlFor="profile-name">Name<span className="required" aria-hidden="true">*</span></label>
             <input
               id="profile-name"
               className="input"
@@ -57,6 +57,8 @@ export default function ProfilePage() {
               }}
               aria-invalid={Boolean(error)}
               aria-describedby={error ? 'profile-name-error' : undefined}
+              aria-required="true"
+              placeholder="e.g. Sokha Chan"
             />
             {error && <p id="profile-name-error" className="field-error">{error}</p>}
           </div>

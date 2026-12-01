@@ -197,3 +197,21 @@ textarea.input {
 .text-muted {
   color: var(--color-muted);
 }
+
+.required {
+  color: var(--color-danger-text);
+  margin-left: 2px;
+}
+
+.input::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+
+select.input:invalid {
+  color: var(--color-muted);
+}
+
+select.input option {
+  color: var(--color-text);
+}
