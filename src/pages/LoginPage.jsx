@@ -44,7 +44,7 @@ export default function LoginPage() {
 
         <form onSubmit={handleSubmit} noValidate>
           <div className="field">
-            <label htmlFor="name">Name</label>
+            <label htmlFor="name">Name<span className="required" aria-hidden="true">*</span></label>
             <input
               id="name"
               className="input"
@@ -53,12 +53,14 @@ export default function LoginPage() {
               aria-invalid={Boolean(errors.name)}
               aria-describedby={errors.name ? 'name-error' : undefined}
               autoComplete="name"
+              aria-required="true"
+              placeholder="e.g. Sokha Chan"
             />
             {errors.name && <p id="name-error" className="field-error">{errors.name}</p>}
           </div>
 
           <div className="field">
-            <label htmlFor="email">Email</label>
+            <label htmlFor="email">Email<span className="required" aria-hidden="true">*</span></label>
             <input
               id="email"
               type="email"
@@ -68,6 +70,8 @@ export default function LoginPage() {
               aria-invalid={Boolean(errors.email)}
               aria-describedby={errors.email ? 'email-error' : undefined}
               autoComplete="email"
+              aria-required="true"
+              placeholder="e.g. sokha@aupp.edu.kh"
             />
             {errors.email && <p id="email-error" className="field-error">{errors.email}</p>}
           </div>
