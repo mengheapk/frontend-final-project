@@ -65,7 +65,7 @@ src/
   context/      AuthContext, EventsContext, ThemeContext (global state)
   hooks/        useLocalStorage, useDocumentTitle
   pages/        one component per route
-  components/   layout, events, calendar, share, rsvp, tasks
+  components/   layout, common, events, calendar, share, rsvp, tasks
   utils/        seed data, share-link encoding
   styles/       global styles and theme variables
 ```
