@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { format, parseISO } from 'date-fns'
 import { useAuth } from '../context/AuthContext'
@@ -6,6 +7,7 @@ import useDocumentTitle from '../hooks/useDocumentTitle'
 import ShareButton from '../components/share/ShareButton'
 import GuestList from '../components/rsvp/GuestList'
 import TaskList from '../components/tasks/TaskList'
+import ConfirmDialog from '../components/common/ConfirmDialog'
 import styles from './EventDetailPage.module.css'
 
 export default function EventDetailPage() {
@@ -14,6 +16,7 @@ export default function EventDetailPage() {
   const { currentUser } = useAuth()
   const { getEvent, deleteEvent } = useEvents()
   const event = getEvent(id)
+  const [confirmOpen, setConfirmOpen] = useState(false)
   useDocumentTitle(event ? event.title : 'Event not found')
 
   if (!event) {
@@ -32,10 +35,6 @@ export default function EventDetailPage() {
   const dateLabel = format(parseISO(event.date), 'EEEE, d MMMM yyyy')
 
   function handleDelete() {
-    const confirmed = window.confirm(
-      `Delete "${event.title}"? This cannot be undone.`
-    )
-    if (!confirmed) return
     deleteEvent(event.id)
     navigate('/events')
   }
@@ -61,7 +60,7 @@ export default function EventDetailPage() {
                 <button
                   type="button"
                   className="btn btn-danger"
-                  onClick={handleDelete}
+                  onClick={() => setConfirmOpen(true)}
                 >
                   Delete
                 </button>
@@ -93,6 +92,15 @@ export default function EventDetailPage() {
       <div className={`card ${styles.section}`}>
         <TaskList eventId={event.id} />
       </div>
+
+      <ConfirmDialog
+        open={confirmOpen}
+        title="Delete this event?"
+        message={`"${event.title}" and all of its RSVPs and tasks will be deleted. This action can't be undone.`}
+        confirmLabel="Delete event"
+        onConfirm={handleDelete}
+        onCancel={() => setConfirmOpen(false)}
+      />
     </section>
   )
 }

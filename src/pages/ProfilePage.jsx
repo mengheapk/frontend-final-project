@@ -13,6 +13,7 @@ export default function ProfilePage() {
   const [name, setName] = useState(currentUser.name)
   const [error, setError] = useState('')
   const [saved, setSaved] = useState(false)
+  const isDirty = name.trim() !== currentUser.name
 
   // Hide the "Saved" message after 2 seconds.
   useEffect(() => {
@@ -78,9 +79,21 @@ export default function ProfilePage() {
           </div>
 
           <div className={styles.actions}>
-            <button type="submit" className="btn btn-primary" disabled={name.trim() === currentUser.name}>
+            <button type="submit" className="btn btn-primary" disabled={!isDirty}>
               Save
             </button>
+            {isDirty && (
+              <button
+                type="button"
+                className="btn"
+                onClick={() => {
+                  setName(currentUser.name)
+                  setError('')
+                }}
+              >
+                Cancel
+              </button>
+            )}
             {saved && <span className={styles.saved} role="status">Saved</span>}
           </div>
         </form>
