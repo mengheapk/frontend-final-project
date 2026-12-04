@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import ConfirmDialog from '../common/ConfirmDialog';
 import styles from './EventForm.module.css';
 
 const CATEGORIES = ['Social', 'Work', 'Study', 'Sports', 'Other'];
@@ -47,8 +48,19 @@ export default function EventForm({
   heading,
   submitLabel = 'Save',
 }) {
-  const [values, setValues] = useState(() => ({ ...EMPTY_VALUES, ...initialValues }));
+  // The values the form opened with, kept so we can tell whether anything changed.
+  const [startValues] = useState(() => ({ ...EMPTY_VALUES, ...initialValues }));
+  const [values, setValues] = useState(startValues);
   const [errors, setErrors] = useState({});
+  const [confirmLeave, setConfirmLeave] = useState(false);
+
+  // Worked out on every render instead of stored, so it always matches the fields.
+  const isDirty = Object.keys(startValues).some((key) => values[key] !== startValues[key]);
+
+  function handleCancel() {
+    if (isDirty) setConfirmLeave(true);
+    else onCancel();
+  }
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -210,7 +222,7 @@ export default function EventForm({
         </div>
 
         <div className={styles.actions}>
-          <button type="button" className="btn btn-ghost" onClick={onCancel}>
+          <button type="button" className="btn btn-ghost" onClick={handleCancel}>
             Cancel
           </button>
           <button type="submit" className="btn btn-primary">
@@ -218,6 +230,16 @@ export default function EventForm({
           </button>
         </div>
       </form>
+
+      <ConfirmDialog
+        open={confirmLeave}
+        title="Discard your changes?"
+        message="You have unsaved changes. If you leave now, they will be lost."
+        confirmLabel="Discard changes"
+        cancelLabel="Keep editing"
+        onConfirm={onCancel}
+        onCancel={() => setConfirmLeave(false)}
+      />
     </section>
   );
 }
